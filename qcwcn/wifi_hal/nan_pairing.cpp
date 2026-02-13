@@ -2659,7 +2659,7 @@ void nan_pairing_set_password(struct nan_pairing_peer_info *peer, u8 *passphrase
             len + 1);
     peer->pasn.pt = sae_derive_pt(NULL, pairing_ssid, pairing_ssid_len,
                                   (const u8 *)passphrase, len,
-                                  peer->sae_password_id);
+                                  (const u8 *)&peer->sae_password_id, sizeof(peer->sae_password_id));
     /* Set passpharse for Pairing Responder to validate PASN auth1 frame*/
     peer->pasn.password = peer->passphrase;
 }
