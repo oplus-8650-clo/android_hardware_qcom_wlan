@@ -807,7 +807,7 @@ void nan_rx_mgmt_auth(wifi_handle handle, const u8 *frame, size_t len)
             }
             ptksa_cache_add(info->secure_nan->ptksa, pasn->own_addr,
                             pasn->peer_addr, pasn->cipher, nanPMKLifetime,
-                            &pasn->ptk, NULL, NULL, pasn->akmp);
+                            &pasn->ptk, NULL, NULL, pasn->akmp, pasn->auth_alg);
             memset(&pasn->ptk, 0, sizeof(struct wpa_ptk));
         } else if (ret == -1 || mgmt->u.auth.status_code) {
             NanPairingConfirmInd evt;
@@ -1145,7 +1145,7 @@ int nan_send_tx_mgmt(void *ctx, const u8 *frame_buf, size_t frame_len,
         ptksa_cache_add(info->secure_nan->ptksa, pasn->own_addr,
                         pasn->peer_addr, pasn->cipher, 43200,
                         &pasn->ptk, NULL, NULL,
-                        pasn->akmp);
+                        pasn->akmp, pasn->auth_alg);
         nan_pairing_set_keys_from_cache(handle, pasn->own_addr,
                                         (u8 *)pasn->peer_addr, pasn->cipher,
                                         pasn->akmp, peer->peer_role);
